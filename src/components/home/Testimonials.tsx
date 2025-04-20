@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
@@ -8,7 +10,7 @@ const testimonials = [
     id: 1,
     name: 'Rahul Sharma',
     location: 'Delhi, India',
-    avatar: '/images/testimonials/avatar-1.jpg',
+    avatar: '/images/tours/kashmir-family-vacation.jpg',
     rating: 5,
     text: 'It was a wonderful experience provided by Nature Nest Holidays. The team was really polite and supportive throughout our trip to Kashmir. The hotels, transportation, and activities were all top-notch. We enjoyed every moment and created beautiful memories.',
     tour: 'Family Tour Package'
@@ -82,7 +84,7 @@ const Testimonials = () => {
             className="inline-flex items-center bg-amber-100 rounded-full px-4 py-2 mb-4"
           >
             <FaStar className="text-amber-500 mr-2" />
-            <span className="text-amber-800 font-medium text-sm">Trusted by 500+ Happy Travelers</span>
+            <span className="text-amber-800 font-medium text-sm">Guest Reviews</span>
           </motion.div>
           
           <motion.h2 
@@ -225,35 +227,6 @@ const Testimonials = () => {
             ))}
           </div>
         </div>
-
-        {/* Trust Badges */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="mt-20 flex flex-wrap justify-center items-center gap-8 md:gap-16"
-        >
-          <div className="text-center">
-            <div className="text-4xl font-bold text-amber-500 mb-1">4.9/5</div>
-            <div className="text-gray-500 text-sm">Average Rating</div>
-          </div>
-          <div className="h-12 border-l border-gray-300 hidden md:block"></div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-amber-500 mb-1">500+</div>
-            <div className="text-gray-500 text-sm">Happy Customers</div>
-          </div>
-          <div className="h-12 border-l border-gray-300 hidden md:block"></div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-amber-500 mb-1">98%</div>
-            <div className="text-gray-500 text-sm">Satisfaction Rate</div>
-          </div>
-          <div className="h-12 border-l border-gray-300 hidden md:block"></div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-amber-500 mb-1">7+</div>
-            <div className="text-gray-500 text-sm">Years Experience</div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

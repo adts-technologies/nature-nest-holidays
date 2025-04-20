@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaMapMarkerAlt, FaCalendarAlt, FaUserFriends, FaSearch, FaLeaf, FaArrowRight } from "react-icons/fa";
+import { FaMapMarkerAlt, FaCalendarAlt, FaLeaf, FaArrowRight, FaWhatsapp } from "react-icons/fa";
 
 const HeroUpdated = () => {
-  const [destination, setDestination] = useState("");
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [travelers, setTravelers] = useState("2");
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(error => {
+        console.error("Error playing video:", error);
+      });
+    }
+  }, []);
 
   // Animation variants
   const containerVariant = {
@@ -47,14 +52,18 @@ const HeroUpdated = () => {
     }
   };
 
+  const handleWhatsAppClick = () => {
+    window.open("https://wa.me/919320672872?text=Hello! I'm interested in booking a Kashmir tour package. Can you provide more details?", "_blank");
+  };
+
   return (
     <div className="relative bg-white overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 bg-gradient-to-r from-amber-50 to-white opacity-95 z-0"></div>
       
-      {/* Background decorative elements */}
+      {/* Background decorative elements - adjusted for better small screen appearance */}
       <motion.div 
-        className="absolute top-0 right-0 w-96 h-96 bg-amber-100 rounded-full filter blur-3xl opacity-30 -mt-20 -mr-20"
+        className="absolute top-0 right-0 w-48 h-48 sm:w-72 sm:h-72 md:w-96 md:h-96 bg-amber-100 rounded-full filter blur-3xl opacity-30 -mt-10 -mr-10 md:-mt-20 md:-mr-20"
         animate={{ 
           scale: [1, 1.1, 1],
           rotate: [0, 10, 0],
@@ -68,7 +77,7 @@ const HeroUpdated = () => {
       />
       
       <motion.div 
-        className="absolute bottom-0 left-0 w-64 h-64 bg-amber-200 rounded-full filter blur-2xl opacity-20 -mb-10 -ml-10"
+        className="absolute bottom-0 left-0 w-36 h-36 sm:w-48 sm:h-48 md:w-64 md:h-64 bg-amber-200 rounded-full filter blur-2xl opacity-20 -mb-5 -ml-5 md:-mb-10 md:-ml-10"
         animate={{ 
           scale: [1, 1.2, 1],
           rotate: [0, -10, 0],
@@ -82,223 +91,131 @@ const HeroUpdated = () => {
         }}
       />
 
-      <motion.div
-        className="absolute top-1/3 left-1/4 w-12 h-12 bg-amber-300 rounded-full filter blur-md opacity-20"
-        animate={{ 
-          y: [0, -30, 0],
-          opacity: [0.2, 0.5, 0.2] 
-        }}
-        transition={{ 
-          duration: 8,
-          repeat: Infinity,
-          repeatType: "reverse",
-          delay: 1
-        }}
-      />
-
-      <motion.div
-        className="absolute bottom-1/4 right-1/3 w-16 h-16 bg-amber-400 rounded-full filter blur-md opacity-10"
-        animate={{ 
-          y: [0, 30, 0],
-          opacity: [0.1, 0.3, 0.1] 
-        }}
-        transition={{ 
-          duration: 12,
-          repeat: Infinity,
-          repeatType: "reverse",
-          delay: 4
-        }}
-      />
-
-      <div className="container mx-auto px-4 py-20 md:py-24 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Hero text content */}
+      <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-16 md:py-20 lg:py-24 relative z-10 pb-16 md:pb-20 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
+          {/* Hero text content - improved for mobile */}
           <motion.div 
-            className="text-left space-y-8"
+            className="text-left space-y-4 sm:space-y-6 md:space-y-8 order-2 lg:order-1"
             variants={containerVariant}
             initial="hidden"
             animate="show"
           >
             <motion.div
-              className="inline-block bg-amber-100 text-amber-600 px-4 py-2 rounded-full text-sm font-medium mb-2"
+              className="inline-block bg-amber-100 text-amber-600 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium mb-2"
               variants={itemVariant}
             >
               <span className="flex items-center">
-                <FaLeaf className="mr-2" />
+                <FaLeaf className="mr-1.5 sm:mr-2" />
                 Sustainable Travel Experiences
               </span>
             </motion.div>
             
             <motion.h1 
               variants={itemVariant}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight"
             >
               Explore Nature's Hidden Treasures
             </motion.h1>
             
             <motion.p 
               variants={itemVariant}
-              className="text-lg md:text-xl text-gray-700 max-w-xl leading-relaxed"
+              className="text-base sm:text-lg md:text-xl text-gray-700 max-w-xl leading-relaxed"
             >
               Discover breathtaking destinations, authentic experiences, and sustainable travel options that connect you with the world's natural wonders.
             </motion.p>
             
             <motion.div 
               variants={itemVariant}
-              className="flex flex-wrap gap-5 pt-4"
+              className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 md:gap-5 pt-2 sm:pt-4"
             >
               <motion.button 
-                className="bg-amber-500 text-white px-8 py-4 rounded-lg font-medium text-lg shadow-md transition-all duration-300 flex items-center"
+                onClick={handleWhatsAppClick}
+                className="bg-green-500 hover:bg-green-600 text-white w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-medium text-base sm:text-lg shadow-md transition-all duration-300 flex items-center justify-center"
                 variants={buttonHoverVariant}
                 whileHover="hover"
+                animate={{
+                  boxShadow: ["0px 0px 0px rgba(72, 187, 120, 0.3)", "0px 0px 15px rgba(72, 187, 120, 0.6)", "0px 0px 0px rgba(72, 187, 120, 0.3)"],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  repeatType: "loop"
+                }}
               >
-                Browse Packages
-                <FaArrowRight className="ml-2" />
+                <FaWhatsapp className="mr-2 sm:mr-3 text-xl sm:text-2xl" />
+                Message on WhatsApp
               </motion.button>
               
               <motion.button 
-                className="bg-white text-amber-600 border border-amber-500 px-8 py-4 rounded-lg font-medium text-lg shadow-sm transition-all duration-300"
+                className="bg-white hover:bg-amber-50 text-amber-600 border border-amber-500 w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-medium text-base sm:text-lg shadow-sm transition-all duration-300 flex items-center justify-center"
                 variants={buttonHoverVariant}
                 whileHover="hover"
               >
                 Learn More
+                <FaArrowRight className="ml-2 sm:ml-3 inline-block" />
               </motion.button>
             </motion.div>
             
             <motion.div 
               variants={itemVariant}
-              className="flex items-center gap-4 pt-2"
+              className="flex items-center gap-3 sm:gap-4 pt-2 flex-wrap"
             >
               <div className="flex items-center">
-                <div className="text-amber-500 mr-2 text-lg">
+                <div className="text-amber-500 mr-2 text-base sm:text-lg">
                   <FaMapMarkerAlt />
                 </div>
-                <span className="text-gray-700 font-medium">20+ Countries</span>
+                <span className="text-gray-700 font-medium text-sm sm:text-base">20+ Countries</span>
               </div>
-              <div className="w-1.5 h-1.5 bg-gray-300 rounded-full"></div>
+              <div className="w-1.5 h-1.5 bg-gray-300 rounded-full hidden sm:block"></div>
               <div className="flex items-center">
-                <div className="text-amber-500 mr-2 text-lg">
+                <div className="text-amber-500 mr-2 text-base sm:text-lg">
                   <FaCalendarAlt />
                 </div>
-                <span className="text-gray-700 font-medium">100+ Tour Packages</span>
+                <span className="text-gray-700 font-medium text-sm sm:text-base">100+ Tour Packages</span>
               </div>
             </motion.div>
           </motion.div>
           
-          {/* Search form */}
+          {/* Video section - responsive improvements */}
           <motion.div 
-            className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100"
-            initial={{ opacity: 0, y: 40 }}
+            className="relative order-1 lg:order-2 -mx-4 sm:mx-0"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ 
               duration: 0.7, 
-              delay: 0.8,
-              type: "spring",
-              stiffness: 50,
-              damping: 14
-            }}
-            whileHover={{ 
-              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
-              transition: { duration: 0.3 }
+              delay: 0.5
             }}
           >
-            <div className="p-8 md:p-10">
-              <h3 className="text-2xl font-bold text-gray-900 mb-10">Find Your Adventure</h3>
-
-              <div className="space-y-6">
-                <div>
-                  <label htmlFor="destination" className="block text-sm font-medium text-gray-700 mb-2">
-                    Destination
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <FaMapMarkerAlt className="text-amber-500" />
-                    </div>
-                    <input
-                      type="text"
-                      id="destination"
-                      value={destination}
-                      onChange={(e) => setDestination(e.target.value)}
-                      placeholder="Where do you want to go?"
-                      className="w-full pl-11 pr-4 py-3.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors duration-300"
-                    />
-                  </div>
-                </div>
+            <div className="relative overflow-hidden rounded-none sm:rounded-2xl shadow-xl">
+              <div className="relative aspect-w-16 aspect-h-12 sm:aspect-h-9">
+                <video
+                  ref={videoRef}
+                  className="w-full h-full object-cover"
+                  src="/videos/kashmir-nature.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="check-in" className="block text-sm font-medium text-gray-700 mb-2">
-                      Check In
-                    </label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <FaCalendarAlt className="text-amber-500" />
-                      </div>
-                      <input
-                        type="date"
-                        id="check-in"
-                        value={checkIn}
-                        onChange={(e) => setCheckIn(e.target.value)}
-                        className="w-full pl-11 pr-4 py-3.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors duration-300"
-                      />
-                    </div>
+                {/* Simple, elegant gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/70 to-transparent"></div>
                   </div>
                   
+              {/* Clean, minimal location label */}
+              <div className="absolute bottom-0 left-0 w-full p-4 sm:p-6">
+                <div className="flex items-center">
+                  <div className="w-1 h-8 sm:h-10 bg-amber-500 mr-3 sm:mr-4"></div>
                   <div>
-                    <label htmlFor="check-out" className="block text-sm font-medium text-gray-700 mb-2">
-                      Check Out
-                    </label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <FaCalendarAlt className="text-amber-500" />
-                      </div>
-                      <input
-                        type="date"
-                        id="check-out"
-                        value={checkOut}
-                        onChange={(e) => setCheckOut(e.target.value)}
-                        className="w-full pl-11 pr-4 py-3.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors duration-300"
-                      />
-                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white">Kashmir, India</h3>
+                    <p className="text-white/80 text-xs sm:text-sm">Discover paradise on earth</p>
                   </div>
                 </div>
-                
-                <div>
-                  <label htmlFor="travelers" className="block text-sm font-medium text-gray-700 mb-2">
-                    Travelers
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <FaUserFriends className="text-amber-500" />
-                    </div>
-                    <select
-                      id="travelers"
-                      value={travelers}
-                      onChange={(e) => setTravelers(e.target.value)}
-                      className="w-full pl-11 pr-4 py-3.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors duration-300 bg-white"
-                    >
-                      <option value="1">1 Person</option>
-                      <option value="2">2 People</option>
-                      <option value="3">3 People</option>
-                      <option value="4">4 People</option>
-                      <option value="5">5+ People</option>
-                    </select>
-                  </div>
-                </div>
-                
-                <motion.button 
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-lg font-medium text-lg mt-4 flex items-center justify-center space-x-3 shadow-md transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <FaSearch />
-                  <span>Find Perfect Getaway</span>
-                </motion.button>
               </div>
             </div>
+            
+            {/* Subtle highlight glow */}
+            <div className="absolute -z-10 -inset-1 blur-lg bg-amber-400/20 rounded-3xl hidden sm:block"></div>
           </motion.div>
         </div>
       </div>

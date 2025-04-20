@@ -131,6 +131,11 @@ const FeaturedDestinations = () => {
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     fill
                     unoptimized={true}
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.onerror = null;
+                      target.src = '/images/placeholder.svg';
+                    }}
                   />
                   <div className="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold z-20">
                     {destination.tag}

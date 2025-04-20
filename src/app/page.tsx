@@ -5,9 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroUpdated from "@/components/home/HeroUpdated";
 import AnimatedSection from "@/components/AnimatedSection";
-import FeaturedDestinations from "@/components/home/FeaturedDestinations";
 import FeaturedTours from "@/components/home/FeaturedTours";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
+import Testimonials from "@/components/home/Testimonials";
+import BookingForm from "@/components/home/BookingForm";
+import GallerySection from "@/components/home/GallerySection";
 
 export const metadata: Metadata = {
   title: "Nature Nest Holidays - Discover Eco-Friendly Adventures",
@@ -15,35 +17,35 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  // Sample data for experience categories
+  // Sample data for experience categories specific to Kashmir
   const experiences = [
   {
     id: 1,
-      title: "Mountain Retreats",
-      description: "Discover serene mountain getaways with breathtaking views and fresh air.",
-      image: "/images/mountain.jpg",
-      destinations: 24,
+      title: "Himalayan Retreats",
+      description: "Experience snowcapped Gulmarg mountains with skiing, gondola rides, and stunning panoramic views.",
+      image: "/images/tours/gulmarg-snow.jpg",
+      destinations: 8,
   },
   {
     id: 2,
-      title: "Coastal Escapes",
-      description: "Experience the beauty of pristine beaches and coastal adventures.",
-      image: "/images/beach.jpg",
-      destinations: 18,
+      title: "Dal Lake Cruises",
+      description: "Float on traditional Shikara boats among floating gardens and historic houseboats on Kashmir's jewel.",
+      image: "/images/experiences/dalLake.jpg",
+      destinations: 5,
   },
   {
     id: 3,
-      title: "Forest Adventures",
-      description: "Immerse yourself in lush forests and connect with nature.",
-      image: "/images/forest.jpg",
-      destinations: 15,
+      title: "Kashmir Forests",
+      description: "Trek through Pahalgam's ancient pine forests alongside crystalline rivers and meadows in bloom.",
+      image: "/images/experiences/phalgam.jpg",
+      destinations: 6,
   },
   {
     id: 4,
-      title: "Desert Expeditions",
-      description: "Explore the mystical beauty of desert landscapes and starlit skies.",
-      image: "/images/desert.jpg",
-      destinations: 10,
+      title: "Ladakh Expeditions",
+      description: "Journey through high-altitude deserts, ancient monasteries and the breathtaking landscapes of Ladakh.",
+      image: "/images/experiences/ladhak.jpg",
+      destinations: 4,
     },
   ];
   
@@ -54,68 +56,113 @@ export default function Home() {
         <HeroUpdated />
       </section>
       
+      {/* Booking Form Section */}
+      <section className="py-16 bg-white relative -mt-16 z-20 mb-12">
+        <BookingForm />
+      </section>
+      
       {/* Experience Categories Section */}
-      <section className="py-16 bg-amber-50">
-        <div className="container mx-auto px-4">
+      <section className="py-20 bg-amber-50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/pattern-bg.png')] opacity-5"></div>
+        <div className="container mx-auto px-4 relative z-10">
           <AnimatedSection>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Explore by Experience</h2>
-              <p className="text-lg text-gray-700 max-w-2xl mx-auto">Discover our carefully curated experiences that connect you with nature's wonders.</p>
-          </div>
+            <div className="text-center mb-16">
+              <div className="inline-block p-2 px-4 bg-amber-100 rounded-full text-amber-800 font-medium text-sm mb-4">EXPLORE KASHMIR</div>
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Explore by Experience</h2>
+              <p className="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">Discover our carefully curated Kashmir experiences that connect you with nature's wonders.</p>
+            </div>
           </AnimatedSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {experiences.map((experience, index) => (
               <AnimatedSection key={experience.id} delay={index * 0.1}>
-                <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                  <div className="relative h-48 w-full">
+                <div className="group bg-white rounded-2xl shadow-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                  <div className="relative h-72 w-full overflow-hidden">
                     <Image
                       src={experience.image}
                       alt={experience.title}
                       fill
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                      unoptimized={true}
+                      priority={index === 0}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-2xl font-bold text-white mb-1">{experience.title}</h3>
+                      <div className="w-12 h-1 bg-amber-500 rounded mb-2 transition-all duration-300 group-hover:w-20"></div>
+                      <span className="text-white/90 text-sm font-medium bg-amber-700/60 px-3 py-1 rounded-full backdrop-blur-sm">
+                        {experience.destinations} destinations
+                      </span>
+                    </div>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{experience.title}</h3>
-                    <p className="text-gray-600 mb-4">{experience.description}</p>
-                    <div className="flex justify-between items-center">
-                      <span className="text-amber-600 font-medium">{experience.destinations} destinations</span>
-                      <Link 
-                        href={`/experiences/${experience.id}`}
-                        className="text-amber-500 hover:text-amber-700 font-medium flex items-center"
-                      >
-                        Explore
-                        <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                      </Link>
-                    </div>
+                    <p className="text-gray-700 mb-4 line-clamp-3">{experience.description}</p>
+                    <Link 
+                      href="#"
+                      className="text-amber-500 hover:text-amber-700 font-semibold flex items-center group-hover:font-bold transition-all"
+                    >
+                      <span className="relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-amber-500 after:transition-all after:duration-300 group-hover:after:w-full">
+                        Explore Experience
+                      </span>
+                      <svg className="w-5 h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                      </svg>
+                    </Link>
                   </div>
                 </div>
               </AnimatedSection>
             ))}
           </div>
+          
+          <div className="text-center mt-12">
+            <AnimatedSection>
+              <Link 
+                href="/experiences"
+                className="inline-flex items-center gap-2 bg-amber-500 text-white py-3 px-6 rounded-lg font-medium text-lg hover:bg-amber-600 transition-all duration-300 shadow-lg hover:shadow-amber-300/40"
+              >
+                View All Experiences
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </Link>
+            </AnimatedSection>
+          </div>
         </div>
+        
+        <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-amber-200 rounded-full opacity-30 blur-3xl"></div>
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-green-200 rounded-full opacity-30 blur-3xl"></div>
       </section>
       
-      {/* Featured Destinations Section */}
+      {/* Featured Tours Section */}
+      <section className="py-16 bg-white">
+        <FeaturedTours />
+      </section>
+      
+      {/* Why Choose Us Section */}
+      <section className="py-16 bg-white">
+        <WhyChooseUs />
+      </section>
+      
+      {/* Gallery Section */}
       <section className="py-16">
-        <FeaturedDestinations />
+        <GallerySection />
+      </section>
+      
+      {/* Testimonials Section */}
+      <section className="py-16">
+        <Testimonials />
       </section>
       
       {/* About Us Section */}
-      <section className="py-16">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <AnimatedSection direction="right" className="order-2 lg:order-1">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Sustainable Travel for Conscious Explorers</h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Preserving Kashmir's Paradise</h2>
                 <p className="text-lg text-gray-700 mb-6">
-                  At Nature Nest Holidays, we believe in responsible tourism that preserves the beauty of our natural world for generations to come. 
-                  Our eco-friendly adventures are designed to minimize environmental impact while maximizing authentic experiences.
+                  At Nature Nest Holidays, we believe in responsible tourism that preserves the pristine beauty of Kashmir for generations to come. 
+                  Our eco-friendly adventures are designed to showcase the breathtaking landscapes while minimizing our environmental footprint.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   <div className="flex items-start">
@@ -125,8 +172,8 @@ export default function Home() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-gray-900">Carbon-Neutral Tours</h3>
-                      <p className="text-gray-600">All our packages include carbon offset contributions.</p>
+                      <h3 className="font-semibold text-gray-900">Eco-Friendly Houseboats</h3>
+                      <p className="text-gray-600">Partnering with Dal Lake houseboats that follow green practices.</p>
                     </div>
                   </div>
                   <div className="flex items-start">
@@ -136,8 +183,8 @@ export default function Home() {
                       </svg>
                     </div>
             <div>
-                      <h3 className="font-semibold text-gray-900">Local Communities</h3>
-                      <p className="text-gray-600">We support local businesses and communities.</p>
+                      <h3 className="font-semibold text-gray-900">Empowering Kashmiris</h3>
+                      <p className="text-gray-600">Creating opportunities for local artisans and guides.</p>
                     </div>
             </div>
                   <div className="flex items-start">
@@ -147,8 +194,8 @@ export default function Home() {
                       </svg>
           </div>
                     <div>
-                      <h3 className="font-semibold text-gray-900">Waste Reduction</h3>
-                      <p className="text-gray-600">Our tours implement strict waste management policies.</p>
+                      <h3 className="font-semibold text-gray-900">Clean Mountain Trails</h3>
+                      <p className="text-gray-600">We organize regular clean-ups in Gulmarg and Pahalgam.</p>
           </div>
         </div>
                   <div className="flex items-start">
@@ -158,8 +205,8 @@ export default function Home() {
                       </svg>
                     </div>
             <div>
-                      <h3 className="font-semibold text-gray-900">Conservation Efforts</h3>
-                      <p className="text-gray-600">A portion of proceeds goes to conservation projects.</p>
+                      <h3 className="font-semibold text-gray-900">Dal Lake Preservation</h3>
+                      <p className="text-gray-600">We donate to initiatives protecting Kashmir's iconic waters.</p>
                     </div>
                   </div>
             </div>
@@ -167,7 +214,7 @@ export default function Home() {
                   href="/about" 
                   className="inline-block bg-amber-500 hover:bg-amber-600 text-white py-3 px-6 rounded-lg font-medium text-lg shadow-md transition-all duration-300"
               >
-                  Learn About Our Mission
+                  Discover Our Green Initiatives
               </Link>
               </div>
             </AnimatedSection>
@@ -175,11 +222,11 @@ export default function Home() {
               <div className="relative">
                 <div className="relative h-96 rounded-2xl overflow-hidden shadow-lg">
                   <Image
-                    src="/images/about-us.jpg"
-                    alt="Sustainable Travel"
+                    src="/images/experiences/phalgam.jpg"
+                    alt="Sustainable Tourism in Kashmir"
                     fill
                     className="object-cover"
-                    unoptimized={true}
+                    priority
                   />
                 </div>
                 <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
@@ -190,8 +237,8 @@ export default function Home() {
                       </svg>
                     </div>
                     <div>
-                      <p className="text-gray-800 font-semibold">Certified Eco-Friendly</p>
-                      <p className="text-xs text-gray-500">Green Tourism Certified</p>
+                      <p className="text-gray-800 font-semibold">Responsible Tourism</p>
+                      <p className="text-xs text-gray-500">Protecting Kashmir's Beauty</p>
                     </div>
                   </div>
                 </div>
@@ -201,41 +248,85 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Featured Tours Section */}
-      <section className="py-16 bg-amber-50">
-        <FeaturedTours />
-      </section>
-      
-      {/* Why Choose Us Section */}
-      <section className="py-16">
-        <WhyChooseUs />
-      </section>
-      
-      {/* Call to Action Section */}
-      <section className="py-16 bg-gray-900 text-white">
-        <div className="container mx-auto px-4">
+      {/* Ready for Adventure CTA Section */}
+      <section className="py-24 relative overflow-hidden bg-white">
+        {/* Background elements */}
+        <div className="absolute inset-0 bg-amber-50/30 z-0"></div>
+        
+        {/* Mountain silhouette background */}
+        <div className="absolute bottom-0 w-full z-0 opacity-10">
+          <Image 
+            src="/images/mountain-silhouette.svg"
+            alt="Mountains"
+            width={1920}
+            height={300}
+            className="w-full"
+          />
+        </div>
+        
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-100 rounded-full opacity-20 blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-100 rounded-full opacity-20 blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+        
+        {/* Small decorative dots */}
+        <div className="absolute inset-0 z-0">
+          {[...Array(20)].map((_, i) => (
+            <div 
+              key={i}
+              className="absolute w-1 h-1 bg-amber-400 rounded-full animate-twinkle"
+              style={{
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
+                opacity: Math.random() * 0.5 + 0.2,
+                animationDuration: `${Math.random() * 4 + 2}s`
+              }}
+            ></div>
+          ))}
+        </div>
+        
+        <div className="container mx-auto px-4 relative z-10">
           <AnimatedSection>
             <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready for Your Next Adventure?</h2>
-              <p className="text-lg text-gray-300 mb-8">
-                Join our community of conscious travelers and discover the world's natural wonders with us.
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-800">
+                Ready for Your Next Adventure?
+              </h2>
+              <div className="w-24 h-1 bg-amber-500 mx-auto mb-8 rounded-full"></div>
+              <p className="text-xl text-gray-600 mb-10 leading-relaxed">
+                Join our community of conscious travelers and discover Kashmir's natural wonders with us.
                 Sign up today and get exclusive access to our special offers and eco-friendly travel tips.
               </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
                 <Link 
                   href="/packages" 
-                  className="bg-amber-500 hover:bg-amber-600 text-white py-3 px-8 rounded-lg font-medium text-lg shadow-md transition-all duration-300"
+                  className="group bg-amber-500 hover:bg-amber-600 text-white py-4 px-8 rounded-lg font-medium text-lg shadow-md transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center"
                 >
                   Browse Packages
+                  <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    className="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
                 </Link>
                 <Link 
                   href="/contact" 
-                  className="bg-transparent hover:bg-white/10 border border-white text-white py-3 px-8 rounded-lg font-medium text-lg transition-all duration-300"
+                  className="group bg-transparent hover:bg-amber-50 border-2 border-amber-500 text-amber-500 py-4 px-8 rounded-lg font-medium text-lg transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center"
                 >
                   Contact Us
+                  <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    className="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
+                    viewBox="0 0 20 20" 
+                    fill="currentColor"
+                  >
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                  </svg>
                 </Link>
-          </div>
-          </div>
+              </div>
+            </div>
           </AnimatedSection>
         </div>
       </section>
