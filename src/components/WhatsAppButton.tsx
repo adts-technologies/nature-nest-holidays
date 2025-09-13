@@ -6,11 +6,13 @@ import { FaWhatsapp, FaTimes } from 'react-icons/fa';
 interface WhatsAppButtonProps {
   phoneNumber: string;
   message?: string;
+  position?: 'bottom-right' | 'bottom-left';
 }
 
 const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ 
   phoneNumber, 
-  message = "Hello! I'd like to know more about Nature Nest Holiday packages for Kashmir."
+  message = "Hello! I'd like to know more about Nature Nest Holiday packages for Kashmir.",
+  position = 'bottom-right'
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipClosed, setTooltipClosed] = useState(false);
@@ -36,8 +38,12 @@ const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
     }
   };
 
+  const positionClasses = position === 'bottom-right' 
+    ? "bottom-4 sm:bottom-6 right-4 sm:right-6"
+    : "bottom-4 sm:bottom-6 left-4 sm:left-6";
+
   return (
-    <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50">
+    <div className={`fixed ${positionClasses} z-50`}>
       {/* Tooltip */}
       {showTooltip && (
         <div className="absolute bottom-16 sm:bottom-20 right-0 bg-white rounded-lg shadow-lg p-3 sm:p-4 w-60 sm:w-72 text-gray-700 border border-gray-100 animate-fade-in-up">
@@ -72,15 +78,16 @@ const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
         href={whatsappLink} 
         target="_blank" 
         rel="noopener noreferrer"
-        className="bg-green-500 hover:bg-green-600 text-white p-3 sm:p-4 rounded-full shadow-lg flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 transition-all hover:scale-110 animate-pulse-custom"
+        className="bg-green-500 hover:bg-green-600 text-white p-3 sm:p-4 rounded-full shadow-lg flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 transition-all hover:scale-110 animate-pulse-custom"
         onClick={(e) => {
           if (!showTooltip) {
             e.preventDefault();
             setShowTooltip(true);
           }
         }}
+        aria-label="Chat on WhatsApp"
       >
-        <FaWhatsapp className="w-6 h-6 sm:w-8 sm:h-8" />
+        <FaWhatsapp className="w-6 h-6 sm:w-7 sm:h-7" />
       </a>
       
       {/* CSS Animation */}

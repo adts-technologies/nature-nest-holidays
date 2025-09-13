@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaCalendarAlt, FaMapMarkerAlt, FaUsers, FaSearch, FaPhone, FaWhatsapp, FaEnvelope, FaArrowRight, FaAngleRight } from 'react-icons/fa';
 
@@ -37,10 +37,32 @@ const BookingForm = () => {
   const [formStep, setFormStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect if user is on mobile device
+  useEffect(() => {
+    const checkIfMobile = () => {
+      const userAgent = typeof window.navigator === 'undefined' ? '' : navigator.userAgent;
+      const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
+      setIsMobile(mobileRegex.test(userAgent));
+    };
+    
+    checkIfMobile();
+    
+    window.addEventListener('resize', checkIfMobile);
+    return () => window.removeEventListener('resize', checkIfMobile);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormState(prev => ({ ...prev, [name]: value }));
+  };
+
+  // Format date for display
+  const formatDate = (dateString: string) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -72,7 +94,7 @@ const BookingForm = () => {
         className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100"
       >
         {/* Header with decorative elements */}
-        <div className="bg-gradient-to-r from-amber-500 to-amber-600 py-8 px-8 relative overflow-hidden">
+        <div className="bg-gradient-to-r from-amber-500 to-amber-600 py-6 sm:py-8 px-4 sm:px-8 relative overflow-hidden">
           {/* Decorative circles */}
           <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white opacity-10"></div>
           <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-amber-400 opacity-20"></div>
@@ -80,26 +102,26 @@ const BookingForm = () => {
           <div className="relative z-10">
             <div className="flex items-center mb-2">
               <span className="w-1.5 h-8 bg-white rounded-full mr-3"></span>
-              <h3 className="text-3xl font-bold text-white leading-tight">Book Your Dream Vacation</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">Book Your Dream Vacation</h3>
             </div>
-            <p className="text-amber-100 ml-4 text-lg">Find the perfect package for your Kashmir adventure</p>
+            <p className="text-amber-100 ml-4 text-base sm:text-lg">Find the perfect package for your Kashmir adventure</p>
           </div>
         </div>
 
         {!isSubmitted ? (
-          <form onSubmit={handleSubmit} className="p-8 md:p-10">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 md:p-8 lg:p-10">
             {/* Step indicator */}
-            <div className="mb-8 flex justify-center">
+            <div className="mb-6 sm:mb-8 flex justify-center">
               <div className="flex items-center">
                 <div className={`flex items-center justify-center w-8 h-8 rounded-full ${formStep === 1 ? 'bg-amber-500 text-white' : 'bg-amber-100 text-amber-500'} font-semibold`}>1</div>
-                <div className={`w-16 h-1 ${formStep === 1 ? 'bg-amber-300' : 'bg-amber-500'}`}></div>
+                <div className={`w-12 sm:w-16 h-1 ${formStep === 1 ? 'bg-amber-300' : 'bg-amber-500'}`}></div>
                 <div className={`flex items-center justify-center w-8 h-8 rounded-full ${formStep === 2 ? 'bg-amber-500 text-white' : 'bg-amber-100 text-amber-500'} font-semibold`}>2</div>
               </div>
             </div>
             
             {formStep === 1 ? (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-5 sm:space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                   <div>
                     <label htmlFor="destination" className="block text-sm font-semibold text-gray-700 mb-2 pl-1">
                       Destination
@@ -114,7 +136,7 @@ const BookingForm = () => {
                         value={formState.destination}
                         onChange={handleChange}
                         required
-                        className="block w-full pl-12 pr-10 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm"
+                        className="block w-full pl-12 pr-10 py-3 sm:py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm appearance-none bg-white"
                       >
                         <option value="" disabled>Select destination</option>
                         {destinations.map(dest => (
@@ -143,7 +165,7 @@ const BookingForm = () => {
                         value={formState.packageType}
                         onChange={handleChange}
                         required
-                        className="block w-full pl-12 pr-10 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm"
+                        className="block w-full pl-12 pr-10 py-3 sm:py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm appearance-none bg-white"
                       >
                         <option value="" disabled>Select package type</option>
                         {packageTypes.map(pkg => (
@@ -157,12 +179,15 @@ const BookingForm = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-4 sm:mt-6">
                   <div>
-                    <label htmlFor="checkIn" className="block text-sm font-semibold text-gray-700 mb-2 pl-1">
-                      Check In
+                    <label htmlFor="checkIn" className="block text-sm font-semibold text-gray-700 mb-2 pl-1 flex items-center">
+                      Check In {isMobile && <span className="ml-1 text-xs text-amber-500">(Tap to select)</span>}
                     </label>
-                    <div className="relative">
+                    <div className="relative" onClick={() => {
+                      document.getElementById('checkIn')?.focus();
+                      document.getElementById('checkIn')?.click();
+                    }}>
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <FaCalendarAlt className="text-amber-500" />
                       </div>
@@ -174,16 +199,29 @@ const BookingForm = () => {
                         onChange={handleChange}
                         min={new Date().toISOString().split('T')[0]}
                         required
-                        className="block w-full pl-12 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm"
+                        className="block w-full pl-12 pr-4 py-3 sm:py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm appearance-none text-gray-700 bg-white"
+                        style={{
+                          WebkitAppearance: 'none',
+                          MozAppearance: 'none'
+                        }}
+                        placeholder="Select date"
                       />
+                      {formState.checkIn && isMobile && (
+                        <div className="absolute inset-y-0 left-0 pl-12 flex items-center pointer-events-none w-full">
+                          <span className="text-gray-700">{formatDate(formState.checkIn)}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="checkOut" className="block text-sm font-semibold text-gray-700 mb-2 pl-1">
-                      Check Out
+                    <label htmlFor="checkOut" className="block text-sm font-semibold text-gray-700 mb-2 pl-1 flex items-center">
+                      Check Out {isMobile && <span className="ml-1 text-xs text-amber-500">(Tap to select)</span>}
                     </label>
-                    <div className="relative">
+                    <div className="relative" onClick={() => {
+                      document.getElementById('checkOut')?.focus();
+                      document.getElementById('checkOut')?.click();
+                    }}>
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <FaCalendarAlt className="text-amber-500" />
                       </div>
@@ -195,8 +233,18 @@ const BookingForm = () => {
                         onChange={handleChange}
                         min={formState.checkIn || new Date().toISOString().split('T')[0]}
                         required
-                        className="block w-full pl-12 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm"
+                        className="block w-full pl-12 pr-4 py-3 sm:py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm appearance-none text-gray-700 bg-white"
+                        style={{
+                          WebkitAppearance: 'none',
+                          MozAppearance: 'none'
+                        }}
+                        placeholder="Select date"
                       />
+                      {formState.checkOut && isMobile && (
+                        <div className="absolute inset-y-0 left-0 pl-12 flex items-center pointer-events-none w-full">
+                          <span className="text-gray-700">{formatDate(formState.checkOut)}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -214,7 +262,7 @@ const BookingForm = () => {
                         value={formState.guests}
                         onChange={handleChange}
                         required
-                        className="block w-full pl-12 pr-10 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm"
+                        className="block w-full pl-12 pr-10 py-3 sm:py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors shadow-sm appearance-none bg-white"
                       >
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
                           <option key={num} value={num}>{num} {num === 1 ? 'Guest' : 'Guests'}</option>
@@ -228,13 +276,13 @@ const BookingForm = () => {
                   </div>
                 </div>
 
-                <div className="pt-8">
+                <div className="pt-4 sm:pt-6">
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     type="button"
                     onClick={nextStep}
-                    className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center"
+                    className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3 sm:py-4 px-6 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center"
                   >
                     Continue to Personal Details
                     <FaArrowRight className="ml-2" />
