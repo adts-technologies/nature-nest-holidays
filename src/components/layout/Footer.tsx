@@ -201,7 +201,7 @@ const Footer = () => {
           </div>
           
           <div className="flex flex-col md:flex-row justify-between items-center text-gray-500 text-xs sm:text-sm">
-            <p className="font-medium">© {new Date().getFullYear()} Nature Nest Holidays. All rights reserved.</p>
+            <p className="font-medium">© {new Date().getFullYear()} Nature Nest Holidays. All rights reserved. · Website by ADTS Technologies</p>
             <div className="mt-4 md:mt-0">
               <ul className="flex space-x-4 sm:space-x-6">
                 <li><Link href="#" className="hover:text-amber-600 transition-colors duration-300 font-medium">Privacy Policy</Link></li>
