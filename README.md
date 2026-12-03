@@ -12,7 +12,7 @@ A professional and visually appealing website for Nature Nest Holidays, a tour a
 - Image galleries of Kashmir's scenic landscapes
 
 ## Technologies Used
-
+Askery
 - [Next.js 15](https://nextjs.org/) - React framework for building the application
 - [TypeScript](https://www.typescriptlang.org/) - For type-safe code
 - [Tailwind CSS](https://tailwindcss.com/) - For styling
